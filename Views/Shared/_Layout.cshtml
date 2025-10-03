@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title - Tienda Flyweight</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        :root {
+            --bg-main: #f8f9fa;
+            --primary-grad-a: #0d6efd;
+            --primary-grad-b: #004085;
+            --card-bg: #ffffff;
+            --text-muted: #6c757d;
+            --accent-color: #0d6efd; 
+            --border-color: #dee2e6;
+            --border-radius-md: 12px;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-main);
+            color: #212529;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .navbar {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+        }
+
+        .nav-link.text-muted {
+            cursor: default;
+        }
+
+        .jumbotron {
+            background: linear-gradient(135deg, var(--primary-grad-a) 0%, var(--primary-grad-b) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+            .jumbotron h1 {
+                font-weight: 700;
+            }
+
+            .jumbotron p {
+                opacity: .9;
+                max-width: 600px;
+                margin: 0.5rem auto 1rem;
+            }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: 25px;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+
+        .card-header {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 0 1rem 0;
+            background-color: transparent;
+        }
+
+            .card-header i {
+                margin-right: 12px;
+                color: var(--accent-color);
+            }
+
+        .report-card {
+            text-align: center;
+            border-left: 5px solid var(--accent-color);
+        }
+
+            .report-card .count {
+                font-size: 4rem;
+                font-weight: 700;
+                color: var(--accent-color);
+                line-height: 1;
+            }
+
+        .product-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            background-color: var(--primary-grad-b);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+
+            .product-btn i {
+                margin-right: 10px;
+                opacity: .8;
+            }
+
+            .product-btn:hover {
+                background-color: var(--primary-grad-a);
+                transform: translateY(-3px);
+                box-shadow: 0 6px 15px rgba(0, 64, 133, 0.2);
+                color: white;
+            }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+            .cart-item:last-child {
+                border-bottom: none;
+            }
+
+        .badge-custom {
+            background-color: var(--primary-grad-a);
+            color: white;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 50px;
+        }
+
+        .flash-update {
+            animation: flash 1s ease-out;
+        }
+
+        @@keyframes flash {
+            0% {
+                background-color: var(--card-bg);
+            }
+
+            25% {
+                background-color: #e7f3ff;
+            }
+            100% {
+                background-color: var(--card-bg);
+            }
+        }
+
+        footer.site-footer {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer .text-muted {
+            cursor: default;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            @Html.ActionLink("Tienda Flyweight", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><span class="nav-link text-muted">Inicio</span></li>
+                    <li class="nav-item"><span class="nav-link text-muted">Documentación</span></li>
+                    <li class="nav-item"><span class="nav-link text-muted">Soporte</span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="jumbotron">
+            <h1>@ViewBag.Title</h1>
+            <p>Demostración del patrón de diseño Flyweight aplicado a una tienda virtual, optimizando el uso de memoria.</p>
+        </div>
+
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer text-center">
+        <div class="container">
+            <p class="mb-0 text-muted">&copy; @DateTime.Now.Year - Tienda Flyweight. Creado con Arquitectura de Software.</p>
+        </div>
+    </footer>
+
+
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    @Scripts.Render("~/bundles/jquery")
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

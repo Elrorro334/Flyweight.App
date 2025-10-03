@@ -1,0 +1,61 @@
+﻿@model Flyweight.App.Models.ReporteViewModel
+@{
+    ViewBag.Title = "Panel de Control";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><i class="fa-solid fa-boxes-stacked"></i> Productos Disponibles</div>
+            <div class="card-body p-0">
+                @if (Model.ProductosDisponibles != null && Model.ProductosDisponibles.Any())
+                {
+                    var ajaxOptions = new AjaxOptions
+                    {
+                        HttpMethod = "POST",
+                        UpdateTargetId = "reporte-container",
+                        InsertionMode = InsertionMode.Replace,
+                        OnSuccess = "onAjaxSuccess" 
+                    };
+
+                    foreach (var producto in Model.ProductosDisponibles)
+                    {
+                        using (Ajax.BeginForm("AgregarAlCarrito", "Home", new { sku = producto.SKU }, ajaxOptions))
+                        {
+                            <button type="submit" class="product-btn">
+                                <i class="fa-solid fa-tag"></i> @producto.Nombre (@producto.SKU)
+                            </button>
+                        }
+                    }
+                }
+                else
+                {
+                    <p class="text-center text-muted">No se encontraron productos para mostrar.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div id="reporte-container">
+            @{
+                Html.RenderPartial("_ReporteYCarritoPartial", Model);
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery.unobtrusive-ajax.min.js")
+    <script>
+        function onAjaxSuccess() {
+            const container = document.getElementById('reporte-container');
+            if (container) {
+                container.classList.add('flash-update');
+                setTimeout(() => {
+                    container.classList.remove('flash-update');
+                }, 1000);
+            }
+        }
+    </script>
+}

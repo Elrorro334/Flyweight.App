@@ -1,0 +1,54 @@
+﻿@model Flyweight.App.Models.ReporteViewModel
+
+@*
+    _ReporteYCarritoPartial.cshtml
+    Esta vista parcial muestra el reporte de memoria y el carrito del usuario.
+    Su diseño es consistente con los estilos globales definidos en _Layout.cshtml.
+*@
+
+<div class="card report-card mb-4">
+    <div class="card-header"><i class="fa-solid fa-server"></i> Reporte de la Factory</div>
+    <div class="card-body">
+        <p class="text-muted mb-2">Total de objetos 'Producto' únicos en memoria (Flyweights):</p>
+        <p class="count">@Model.TotalFlyweightsEnMemoria</p>
+
+        <div class="mt-4">
+            <strong class="d-block mb-1">SKUs actualmente en caché:</strong>
+            <p class="text-muted small">
+                @if (Model.FlyweightsCacheados != null && Model.FlyweightsCacheados.Any())
+                {
+                    @* Usamos <code> para dar un estilo de código a los SKUs *@
+                    <code>@string.Join(", ", Model.FlyweightsCacheados)</code>
+                }
+                else
+                {
+                    <span>Ninguno</span>
+                }
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><i class="fa-solid fa-cart-shopping"></i> Tu Carrito de Compras</div>
+    <div class="card-body p-0">
+        @if (Model.CarritoUsuario != null && Model.CarritoUsuario.Items.Any())
+        {
+            <div class="list-group list-group-flush">
+                @foreach (var item in Model.CarritoUsuario.Items.OrderBy(i => i.Sku))
+                {
+                    <div class="list-group-item cart-item">
+                        <span><i class="fa-solid fa-tag text-muted me-2"></i><strong>SKU:</strong> @item.Sku</span>
+                        <span class="badge-custom">@item.Cantidad</span>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="p-4">
+                <p class="text-center text-muted mb-0">Aún no has agregado productos.</p>
+            </div>
+        }
+    </div>
+</div>
